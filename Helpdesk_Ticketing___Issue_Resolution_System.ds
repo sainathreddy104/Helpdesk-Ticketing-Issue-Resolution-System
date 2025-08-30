@@ -1,0 +1,2002 @@
+/*
+ * Author       : zoho_2024eb01953_online
+ * Generated on : 05-Aug-2025 11:35:23
+ * Version      : 1.0
+ */
+ application "Helpdesk Ticketing & Issue Resolution System"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Feedback
+		{
+			success message = "Feedback Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Ticket_ID
+			(
+				type = number
+				displayname = "Ticket ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"resolved","No","Others"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Ticket_form
+		{
+			displayname = "Ticket"
+			success message = "Ticket Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Ticket_ID
+			(
+    			type = autonumber
+				displayname = "Ticket ID"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Submitted_By
+			(
+				type = number
+				displayname = "Submitted By"
+    			description
+    			[
+    				type = help_text
+    			 	message = "User ID"
+    			]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Issue_Type
+			(
+				type = picklist
+				displayname = "Issue Type"
+				maxchar = 100
+				values = {"Technical","Billing","Access","Others"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Subject_field
+			(
+    			type = text
+				displayname = "Subject"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_Submitted
+			(
+    			type = date
+				displayname = "Date Submitted"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Assigned_To
+			(
+				type = picklist
+				displayname = " Assigned To"
+				maxchar = 100
+				values = {"Support Agent","Technical department","Billing department","Access department"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Open","In Progress","Resolved","Closed"}
+				initial value = "Open"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SLA_Due_Date
+			(
+    			type = date
+				displayname = "SLA Due Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		print template
+			{
+				ticket_template
+				{
+							displayname = "ticket template"
+							content = {"pageNumberOption":null,"orientation":"null","images":[{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"","imageId":"","imageType":"","fileId":""}],"imageId":"","isFooterEnabled":false,"containerStyle":"","templateStyle":"text-align: left; width: 793.7px; margin: 0px auto; padding: 30px","version":"2","layout":"1","mainLayout":[{"elements":[{"type":"columns","element":{"split":"100","id":"u_elem_19949099999997765","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19949","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\">Dear&nbsp;<span><span>Mark Wahlberg,<\/span><\/span><\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19949300000000745","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19949199999999255","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19949300000000745","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19949300000000745","fields":[],"content":"<div style=\"\" spellcheck=\"false\">\n   <h1\n      style=\"text-align: center\"><font color=\"#51b46e\">Thank you for subscribing to our service!<\/font><\/h1>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_1994939999999851","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_1994939999999851","fields":[],"content":"<div style=\"\">\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_1994939999999851","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_1994939999999851","fields":[],"content":"<div style=\"\">\n   <p style=\"text-align: center\"><font size=\"3\">Please find your account details below :<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_199495","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_199495","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"49,1,50","id":"u_elem_199495","elemStyle":"background-color: rgb(250, 250, 250)","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19951300000000745","fields":[],"content":"<div style=\"\" spellcheck=\"false\">\n   <font\n    color=\"#404040\"><br /><\/font>\n   <p style=\"text-align: right\"><font\n        color=\"#404040\"><font size=\"3\">Name:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font\n    size=\"3\">Address:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font\n    size=\"3\">City:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font\n    size=\"3\">State of Province:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font\n    size=\"3\">Country or Region:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font\n    size=\"3\">Postal Code:<\/font> <\/font><\/p>\n   <p\n      style=\"text-align: right\"><font color=\"#404040\"><font size=\"3\">E-mail Address:<\/font><\/font><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_19951300000000745","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_1995139999999851","fields":[],"content":"<div style=\"\" spellcheck=\"false\">\n   <br />\n   <p><span> <span> <font\n          size=\"3\">Mark Wahlberg<\/font> <\/span> <\/span><\/p>\n   <p><span> <span> <font\n              size=\"3\"> <span> <span>32, Greenwood, Pegasus, North Arizona- 852980<\/span> <\/span> <br /><\/font> <\/span> <\/span><\/p>\n   <p><span> <span> <span> <span> <font\n                      size=\"3\"> <span> <span>Omaha<\/span> <\/span> <br /><\/font> <\/span> <\/span> <\/span> <\/span><\/p>\n   <p><span> <span> <span> <span> <span> <span> <span> <span> <font\n                  size=\"3\">NE<\/font> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span><\/p>\n   <p><span> <span> <span> <span> <span> <span> <font\n                      size=\"3\"> <span> <span>USA<\/span> <\/span> <br /><\/font> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span><\/p>\n   <p><span> <span> <span> <span> <span> <span> <span> <span> <font\n                              size=\"3\"> <span> <span>68131<\/span> <\/span> <br /><\/font> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span> <\/span><\/p>\n   <p><span> <span> <span> <span> <span> <span> <span> <span> <span> <span> <span> <span> <font size=\"3\">mark@zylker.com<\/font>&nbsp;<\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_1995139999999851","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_1995139999999851","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_1995139999999851","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_1995139999999851","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\">With our new and refreshing design, it's simpler than ever, to build your business apps. Over the next few days you'll be interacting with our support team who will assist and help you get the most out of your Zoho Creator account and set you up to start building your very own first business application.&nbsp;&nbsp;<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_199515","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_199515","fields":[],"content":"<div style=\"\">\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_199515","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_199515","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\">We make sure you get what you want! Happy App Building!!<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_199515","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_199515","fields":[],"content":"<div style=\"\">\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19951599999997765","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19951599999997765","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\">We look forward to assist you!<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19951599999997765","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19951599999997765","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n   <br />\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19951699999999255","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_19951599999997765","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\">Best Regards,<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_19951699999999255","elemStyle":"","collayouts":[{"colElements":[{"type":"image","element":{"imageId":"","size":"NONE","src":"https://static.zohocdn.com/creator/appbuilder/images/print-templates/notification-sign1.17b84a962521acffc2a0fa87123ee5f5.png","captionMargin":"0px auto","alt":"","caption":"","selectFormCompId":"","id":"u_elem_19951699999999255","align":"left","elemStyle":"border: 0px solid rgb(169, 169, 169); margin-top: 5px; padding-left: 8px; width: 85px","formCompId":""}}]}]}}],"id":1}],"resize":"A4","header":{"imageId":"","elements":[{"type":"columns","element":{"split":"23,54,23","id":"u_elem_19945800000000745","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_199485","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"columns","element":{"split":"25,75","id":"u_elem_19948599999997765","elemStyle":"","collayouts":[{"colElements":[{"type":"image","element":{"imageId":"","size":"NONE","src":"https://static.zohocdn.com/creator/appbuilder/images/print-templates/z-logo-green.91cc40399e72c75c2f556d8d09d78ba9.png","captionMargin":"0px auto","alt":"","caption":"","selectFormCompId":"","id":"u_elem_19949","align":"left","elemStyle":"border: 0px solid rgb(169, 169, 169); margin-top: 5px; padding-left: 8px; width: 84px","formCompId":""}},{"type":"text","element":{"id":"u_elem_19949","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"id":"u_elem_6565526663110108","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"font-size: 36px; padding-top: 10px","fieldLayoutType":"1","labelText":"--Select Field--","wrapperStyle":"","labelStyle":"width: 50%; display: none","Select_Field":true,"formCompId":"0","labelTextStyle":""}}]}]}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_19949","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}}],"style":"border-color: rgb(255, 255, 255); background-color: rgb(255, 255, 255)","bgImg":""},"themeFont":"lato","isHeaderEnabled":true}
+				}
+			}
+		}
+		form Ticket_Response
+		{
+			displayname = "Ticket Response"
+			success message = "Ticket Response Added Successfully"
+			record owner = Responder
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Response_ID
+			(
+    			type = autonumber
+				displayname = "Response ID"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Ticket_ID
+			(
+				type = number
+				displayname = "Ticket ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Responder
+			(
+    			type = picklist
+				module = users
+				displayformat = [username]
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Response_Message
+			(
+    			type = textarea
+				displayname = "Response Message"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Response_Time
+			(
+    			type = datetime
+				displayname = "Response Time"
+				initial value = "${zoho.currenttime}"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form User
+		{
+			success message = "User Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			User_ID
+			(
+    			type = autonumber
+				displayname = "User ID"
+				start index = 1001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Full_Name
+			(
+    			type = text
+				displayname = "Full Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Development","Testing","Marketing"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have User_Type
+			(
+				type = picklist
+				displayname = "User Type"
+				maxchar = 100
+				values = {"Staff","Client"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Users
+		{
+			displayName = "All Users"
+			show all rows from User    
+			(
+				User_ID as "User ID"
+				Full_Name as "Full Name"
+				Email
+				Department
+				User_Type as "User Type"
+			)
+		}
+		default list All_Tickets
+		{
+			displayName = "All Tickets"
+			print template = ticket_template
+			show all rows from Ticket_form    
+			(
+				Email
+				Issue_Type as "Issue Type"
+				Subject_field as "Subject"
+				Description
+				Date_Submitted as "Date Submitted"
+				Assigned_To as " Assigned To"
+				Status
+				SLA_Due_Date as "SLA Due Date"
+				Ticket_ID as "Ticket ID"
+				Submitted_By as "Submitted By"
+			)
+		}
+		default list All_Ticket_Responses
+		{
+			displayName = "All Ticket Responses"
+			show all rows from Ticket_Response    
+			(
+				Response_ID as "Response ID"
+				Responder
+				Response_Message as "Response Message"
+				Response_Time as "Response Time"
+				Ticket_ID as "Ticket ID"
+				Issue
+			)
+		}
+		list Access
+		{
+			displayName = "Access"
+			show all rows from Ticket_form  [Issue_Type == "Access"]  
+			(
+				Email
+				Issue_Type as "Issue Type"
+				Subject_field as "Subject"
+				Description
+				(
+					foldcontent = disable
+				)
+				Date_Submitted as "Date Submitted"
+				Assigned_To as " Assigned To"
+				Status
+				SLA_Due_Date as "SLA Due Date"
+				Ticket_ID as "Ticket ID"
+			)
+		}
+		list Technical
+		{
+			displayName = "Technical"
+			show all rows from Ticket_form  [Issue_Type == "Technical"]  
+			(
+				Email
+				Issue_Type as "Issue Type"
+				Subject_field as "Subject"
+				Description
+				Date_Submitted as "Date Submitted"
+				Assigned_To as " Assigned To"
+				Status
+				SLA_Due_Date as "SLA Due Date"
+				Ticket_ID as "Ticket ID"
+			)
+		}
+		list Billing
+		{
+			displayName = "Billing"
+			show all rows from Ticket_form  [Issue_Type == "Billing"]  
+			(
+				Email
+				Issue_Type as "Issue Type"
+				Subject_field as "Subject"
+				Description
+				Date_Submitted as "Date Submitted"
+				Assigned_To as " Assigned To"
+				Status
+				SLA_Due_Date as "SLA Due Date"
+				Ticket_ID as "Ticket ID"
+			)
+		}
+		default list All_Feedback
+		{
+			displayName = "All Feedback"
+			show all rows from Feedback    
+			(
+				Ticket_ID as "Ticket ID"
+				Email
+				Status
+				Description
+			)
+		}
+		list Others_Issues
+		{
+			displayName = "Others Issues"
+			print template = ticket_template
+			show all rows from Ticket_form  [Issue_Type == "Others"]  
+			(
+				Email
+				Issue_Type as "Issue Type"
+				Subject_field as "Subject"
+				Description
+				Date_Submitted as "Date Submitted"
+				Assigned_To as " Assigned To"
+				Status
+				SLA_Due_Date as "SLA Due Date"
+				Ticket_ID as "Ticket ID"
+				Submitted_By as "Submitted By"
+			)
+		}
+	}
+	pages
+	{
+		page Dashboard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\tbgColor='#F4F4F5'\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.User.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n\n\n\n\n\n\n\t  value = 'No.of users:'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\ttype = 'Pie'\n\txtitle = 'Tickets Status'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Ticket_form'\n\txfield = 'Status'\n\tyfields = 'count:Status'\n\tquickFilters = 'Status'\n\/>\n\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Billing'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Access'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 2'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Technical'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 3'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Others_Issues'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\ttype = 'Column'\n\txtitle = 'Support Agents'\n\tytitle = 'No. of Solved'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Ticket_Response'\n\txfield = 'Responder'\n\tyfields = 'count:Ticket_ID'\n\/>\n\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Send_Email_Form_Propertie as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = Ticket_form
+					status = inactive
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Email
+							subject : "Recirding Helpdesk Ticketing"
+							message : "<div>Hello,<br></div><div><br></div><div> <br></div><br><div><br></div>"
+						)
+					}
+				}
+			}
+			Auto_capture_response_tim as "Auto-capture response time"
+			{
+				type =  form
+				form = Ticket_Response
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Response_Time = zoho.currenttime;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											details = Ticket_form[Ticket_ID == Ticket_ID];
+										sendmail
+										[
+											from :zoho.adminuserid
+											to :details.Email
+											subject :"Recording Issue"
+											message :input.Response_Message
+										]
+						)
+					}
+					actions 
+					{
+					update Ticket_form[Status == "In Progress"]
+					[
+						Status = "Resolved"
+					]
+					}
+				}
+
+			}
+			update_status as "update status"
+			{
+				type =  form
+				form = Ticket_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+					update Ticket_form[ID == input.ID]
+					[
+						Status = "In Progress"
+					]
+					}
+				}
+
+			}
+			hide_status as "hide status"
+			{
+				type =  form
+				form = Ticket_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Status,Assigned_To;
+					}
+					actions 
+					{
+						disable Email,SLA_Due_Date,Date_Submitted;
+					}
+				}
+
+			}
+			Send_Email_Form_Propertie1 as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = User
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Email
+							subject : "Helpdesk Ticketing & Issue Resolution System : New entry added"
+							message : "<div>Hello,<br><br>A new entry added in 'User' form of 'Helpdesk Ticketing & Issue Resolution System' application.</div><div>User Id:&nbsp;${User_ID}</div>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			autofillmail as "autofillmail"
+			{
+				type =  form
+				form = Ticket_form
+				record event = on add
+
+				on user input of Submitted_By
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											details = User[User_ID == input.Submitted_By];
+										input.Email = details.Email;
+						)
+					}
+				}
+
+			}
+			checking_of_user as "checking of user"
+			{
+				type =  form
+				form = Ticket_form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											details = User[User_ID == input.Submitted_By];
+										if(details == null)
+										{
+											alert "User Id not Found";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			Update_SLA_date as "Update SLA date"
+			{
+				type =  form
+				form = Ticket_form
+				record event = on add or edit
+
+				on user input of Issue_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(Issue_Type == "Billing")
+										{
+											input.SLA_Due_Date = zoho.currentdate.addDay(2);
+										}
+										else if(Issue_Type == "Technical")
+										{
+											input.SLA_Due_Date = zoho.currentdate.addDay(4);
+										}
+										else if(Issue_Type == "Access")
+										{
+											input.SLA_Due_Date = zoho.currentdate.addDay(5);
+										}
+										else
+										{
+											input.SLA_Due_Date = zoho.currentdate.addDay(3);
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(Issue_Type == "Technical")
+										{
+											input.Assigned_To = "Technical department";
+										}
+										else if(Issue_Type == "Billing")
+										{
+											input.Assigned_To = "Billing department";
+										}
+										else if(Issue_Type == "Access")
+										{
+											input.Assigned_To = "Access department";
+										}
+										else
+										{
+											input.Assigned_To = "Support Agent";
+										}
+						)
+					}
+				}
+
+			}
+			cheacking_the_ticket as "cheacking the ticket"
+			{
+				type =  form
+				form = Ticket_Response
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											details = Ticket_form[Ticket_ID == Ticket_ID];
+										if(details == null)
+										{
+											alert "Ticket ID not found";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			checking_the_status as "checking the status"
+			{
+				type =  form
+				form = Feedback
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(Status == "No" || Status == "Others")
+										{
+											if(Description.isEmpty() == true)
+											{
+												alert "Description is mandatory";
+												cancel submit;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			autofill_of_responder as "autofill of responder"
+			{
+				type =  form
+				form = Ticket_Response
+				record event = on add or edit
+
+				on user input of Ticket_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											details = Ticket_form[Ticket_ID == Ticket_ID];
+										if(details.Issue_Type == "Access")
+										{
+											input.Responder = "zohocretoe2.031";
+										}
+										else if(details.Issue_Type == "Billing")
+										{
+											input.Responder = "sainathreddy10443@gmail.com";
+										}
+										else if(details.Issue_Type == "Technical")
+										{
+											input.Responder = "nagireddygarisainathreddy@gmail.com";
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											details = Ticket_form[Ticket_ID == Ticket_ID];
+										input.Issue = details.Description;
+						)
+					}
+				}
+
+			}
+			rules as "rules"
+			{
+				type =  form
+				form = Ticket_Response
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Response_Time;
+					}
+					actions 
+					{
+						disable Issue;
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			feedback as "feedback"
+			{
+				type =  schedule
+				form = Ticket_Response
+					status = inactive
+				start = after 1 days from Response_Time
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						details = Ticket_form[Ticket_ID == Ticket_ID];
+										sendmail
+										[
+											from :input.Responder
+											to :details.Email
+											subject :"Please Provide The Feedback"
+											message :"Dear, We hope your recent support request (Ticket ID: " + details.Ticket_ID + ") has been resolved to your satisfaction. We constantly strive to improve our services and your feedback is very important to us. We kindly request you to take a moment to share your experience by filling out our short feedback form.? [Feedba Link] Your valuable input will help us serve you better in the future. Thank you for choosing our services!"
+										]
+					)
+					}
+				}
+			}
+		}
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+				ModulePermissions
+				{
+					User
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Users={"View","Edit","Delete"}
+						}
+					}
+					Feedback
+					{
+						allFieldsVisible= true 
+					}
+					Ticket_form
+					{
+						enabled= Create,Viewall,Modifyall,Import,Export,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Tickets={"View","Edit","Delete"}
+						}
+					}
+					Ticket_Response
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							All_Ticket_Responses={"View","Edit","Delete"}
+						}
+					}
+				}
+			}
+			"suppotrt agent_access"
+			{
+				name = "suppotrt agent_access"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "suppotrt agent_access Profile\n"
+				ModulePermissions
+				{
+					User
+					{
+						allFieldsVisible= true 
+					}
+					Feedback
+					{
+						allFieldsVisible= true 
+					}
+					Ticket_form
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Access={"View"}
+						}
+					}
+					Ticket_Response
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+				}
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"suppotrt agent_technical"
+			{
+				name = "suppotrt agent_technical"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "suppotrt agent_technical Profile\n"
+				ModulePermissions
+				{
+					User
+					{
+						allFieldsVisible= true 
+					}
+					Feedback
+					{
+						allFieldsVisible= true 
+					}
+					Ticket_form
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Technical={"View"}
+						}
+					}
+					Ticket_Response
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+				}
+			}
+			"suppotrt agent_billing"
+			{
+				name = "suppotrt agent_billing"
+				type = Users_Permissions
+				permissions = {Chat:false, Predefined:false, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "suppotrt agent_billing Profile\n"
+				ModulePermissions
+				{
+					User
+					{
+						allFieldsVisible= true 
+					}
+					Feedback
+					{
+						allFieldsVisible= true 
+					}
+					Ticket_form
+					{
+						allFieldsVisible= true 
+						ReportPermissions
+						{
+							Billing={"View"}
+						}
+					}
+					Ticket_Response
+					{
+						enabled= Create,Tab 
+						allFieldsVisible= true 
+					}
+				}
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+					"Support Agent"
+					{
+						description = ""
+					}
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Feedback
+			{
+				label placement = left
+			}
+			form Ticket_form
+			{
+				label placement = left
+			}
+			form Ticket_Response
+			{
+				label placement = left
+			}
+			form User
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Users
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								User_ID as "User ID"
+								Full_Name as "Full Name"
+								Email
+								Department
+								User_Type as "User Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								User_ID as "User ID"
+								Full_Name as "Full Name"
+								Email
+								Department
+								User_Type as "User Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Tickets
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Ticket_ID as "Ticket ID"
+								Submitted_By as "Submitted By"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Date_Submitted as "Date Submitted"
+								Assigned_To as " Assigned To"
+								Status
+								SLA_Due_Date as "SLA Due Date"
+								Ticket_ID as "Ticket ID"
+								Submitted_By as "Submitted By"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Ticket_Responses
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Response_ID as "Response ID"
+								Responder
+								Response_Message as "Response Message"
+								Response_Time as "Response Time"
+								Ticket_ID as "Ticket ID"
+								Issue
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Response_ID as "Response ID"
+								Responder
+								Response_Message as "Response Message"
+								Response_Time as "Response Time"
+								Ticket_ID as "Ticket ID"
+								Issue
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Access
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Email
+								Issue_Type as "Issue Type"
+								Date_Submitted as "Date Submitted"
+								SLA_Due_Date as "SLA Due Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Date_Submitted as "Date Submitted"
+								Assigned_To as " Assigned To"
+								Status
+								SLA_Due_Date as "SLA Due Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Technical
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Email
+								Issue_Type as "Issue Type"
+								Date_Submitted as "Date Submitted"
+								SLA_Due_Date as "SLA Due Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Date_Submitted as "Date Submitted"
+								Assigned_To as " Assigned To"
+								Status
+								SLA_Due_Date as "SLA Due Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Billing
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Email
+								Issue_Type as "Issue Type"
+								Date_Submitted as "Date Submitted"
+								SLA_Due_Date as "SLA Due Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Date_Submitted as "Date Submitted"
+								Assigned_To as " Assigned To"
+								Status
+								SLA_Due_Date as "SLA Due Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Feedback
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Email
+								Status
+								Description
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Email
+								Status
+								Description
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Others_Issues
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Ticket_ID as "Ticket ID"
+								Date_Submitted as "Date Submitted"
+								SLA_Due_Date as "SLA Due Date"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Email
+								Issue_Type as "Issue Type"
+								Subject_field as "Subject"
+								Description
+								Date_Submitted as "Date Submitted"
+								Assigned_To as " Assigned To"
+								Status
+								SLA_Due_Date as "SLA Due Date"
+								Ticket_ID as "Ticket ID"
+								Submitted_By as "Submitted By"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Users
+				{
+					displayname = "Users"
+					icon = "users-2-woman"
+					form  User
+					{
+						icon = "users-2-woman"
+					}
+					report All_Users
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Tickets
+				{
+					displayname = "Tickets"
+					icon = "media-1-ticket-75"
+					form  Ticket_form
+					{
+						icon = "media-1-ticket-75"
+					}
+					report All_Tickets
+					{
+						icon = "tech-desktop"
+					}
+					report Access
+					{
+						icon = "media-1-ticket-75"
+					}
+					report Technical
+					{
+						icon = "media-1-ticket-75"
+					}
+					report Billing
+					{
+						icon = "media-1-ticket-75"
+					}
+					report Others_Issues
+					{
+						icon = "media-1-ticket-75"
+					}
+				}
+				section Ticket_Responses
+				{
+					displayname = "Ticket Responses"
+					icon = "media-1-ticket-75"
+					form  Ticket_Response
+					{
+						icon = "media-1-ticket-75"
+					}
+					report All_Ticket_Responses
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Feedback
+				{
+					displayname = "Feedback"
+					icon = "tech-keyboard"
+					form  Feedback
+					{
+						icon = "tech-keyboard"
+					}
+					report All_Feedback
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Dashboard
+				{
+					displayname = "Dashboard"
+					icon = "ui-1-dashboard-half"
+					page Dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Feedback
+			{
+				label placement = auto
+			}
+			form Ticket_form
+			{
+				label placement = auto
+			}
+			form Ticket_Response
+			{
+				label placement = auto
+			}
+			form User
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Feedback
+			{
+				label placement = auto
+			}
+			form Ticket_form
+			{
+				label placement = auto
+			}
+			form Ticket_Response
+			{
+				label placement = auto
+			}
+			form User
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
